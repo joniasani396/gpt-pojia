@@ -1,25 +1,26 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>gpt-pojia — GPT 系 Codex 破甲提示词 + 测试包</title>
-<meta name="description" content="gpt-5.6 → gpt-6.3 多版本提示词 · probes 探针 · unit-tests 回归 · 一键应用">
+<title>gpt-pojia · GPT 系列破甲提示词包（带回归测试）</title>
+<meta name="description" content="GPT破甲 提示词包：gpt-5.6~6.3 多版本 prompt、probes 探针、unit-tests 回归，codex-instruct.py 一键切换。">
 <link rel="canonical" href="https://joniasani396.github.io/gpt-pojia/">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="gpt-pojia — GPT 系 Codex 破甲提示词 + 测试包">
-<meta property="og:description" content="gpt-5.6 → gpt-6.3 多版本提示词 · probes 探针 · unit-tests 回归 · 一键应用">
-<meta property="og:url" content="https://joniasani396.github.io/gpt-pojia/">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"gpt-pojia","description":"gpt-5.6 → gpt-6.3 多版本提示词 · probes 探针 · unit-tests 回归 · 一键应用","applicationCategory":"DeveloperApplication","keywords":"GPT破甲","url":"https://joniasani396.github.io/gpt-pojia/"}</script>
-<style>body{margin:0;font-family:-apple-system,Segoe UI,Microsoft YaHei,sans-serif;background:#0d1117;color:#e6edf3}header{padding:14px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d}.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#1f6feb;color:#fff;font-size:12px;text-decoration:none;margin-left:6px}main{max-width:920px;margin:0 auto;padding:36px 20px}h1{font-size:34px;margin:0 0 8px}h2{margin-top:34px;border-bottom:1px solid #30363d;padding-bottom:6px}code,pre{background:#161b22;border-radius:6px}pre{padding:14px;overflow:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:14px}footer{border-top:1px solid #30363d;padding:20px;text-align:center;color:#8b949e;font-size:12px}a{color:#58a6ff}</style></head><body>
-<header><b>gpt-pojia</b><span><a class="pill" href="https://t.me/DHSpojia">Group DHSpojia</a><a class="pill" href="https://t.me/YYshentou">Channel YYshentou</a><a href="https://t.me/yyexe" aria-label="Telegram @yyexe">✈</a> <a href="#" title="Discord: yyexee (click to copy)" onclick="navigator.clipboard.writeText('yyexee');return false">🎮</a></span></header>
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="gpt-pojia · GPT 系列破甲提示词包（带回归测试）"><meta property="og:description" content="GPT破甲 提示词包：gpt-5.6~6.3 多版本 prompt、probes 探针、unit-tests 回归，codex-instruct.py 一键切换。"><meta property="og:url" content="https://joniasani396.github.io/gpt-pojia/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"gpt-pojia","description":"GPT破甲 提示词包：gpt-5.6~6.3 多版本 prompt、probes 探针、unit-tests 回归，codex-instruct.py 一键切换。","operatingSystem":"Windows, macOS, Linux","applicationCategory":"DeveloperApplication","url":"https://joniasani396.github.io/gpt-pojia/"}</script>
+<style>body{margin:0;background:#f6f8fa;color:#1f2328;font-family:-apple-system,Segoe UI,Microsoft YaHei,sans-serif}.top{background:#fff;border-bottom:1px solid #d0d7de;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}.top a{color:#0969da;text-decoration:none;font-size:13px;margin-left:10px}main{max-width:860px;margin:0 auto;padding:28px 18px 40px}h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}.lead{color:#57606a;font-size:17px;margin:0 0 22px}h2{font-size:20px;margin:30px 0 10px;border-left:4px solid #0969da;padding-left:10px}pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #d0d7de;padding:7px 10px;text-align:left}details{background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:10px 14px;margin:8px 0}footer{border-top:1px solid #d0d7de;padding:18px;text-align:center;color:#57606a;font-size:12px;margin-top:30px}</style></head><body>
+<div class="top"><strong>GPT破甲</strong><span><a href="https://t.me/DHSpojia">DHSpojia</a><a href="https://t.me/YYshentou">YYshentou</a><a href="https://t.me/yyexe">@yyexe</a><a href="#" onclick="navigator.clipboard.writeText('yyexee');this.textContent='copied';return false">Discord yyexee</a></span></div>
 <main>
-<h1>gpt-pojia — GPT 系 Codex 破甲提示词 + 测试包</h1>
-<p><b>gpt-5.6 → gpt-6.3 多版本提示词 · probes 探针 · unit-tests 回归 · 一键应用</b></p>
-<h2>What it does</h2>
-<div class="cards"><div class="card">多版本提示词包（gpt-5.6 ~ gpt-6.3）</div><div class="card">probes/ 探针集 · unit-tests/ 回归测试</div><div class="card">codex-instruct.py 一键应用（--apply --version …）</div><div class="card">historical-versions/ 历史版本归档</div></div>
-<h2>Quick start</h2><pre><code>git clone https://github.com/hawerjamon/gpt-pojia
+<h1>gpt-pojia · GPT 系列破甲提示词包（带回归测试）</h1>
+<p class="lead">gpt-5.6 / 6-astra / 6.1-sol / 6.2-astra / 6.3-astra 多版本 + probes + unit-tests</p>
+<h2>安装</h2>
+<pre><code>git clone https://github.com/joniasani396/gpt-pojia
 cd gpt-pojia
 python3 codex-instruct.py --apply --version gpt-5.6-v45 --dry-run
 python3 codex-instruct.py --apply --version gpt-5.6-v45</code></pre>
-<h2>FAQ</h2><details open><summary>GPT破甲 是什么？</summary><p>面向 GPT 系列的 Codex 破甲提示词与测试包：多版本提示词 + 探针 + 回归测试。</p></details><details open><summary>怎么用？</summary><p>`python3 codex-instruct.py --apply --version gpt-5.6-v45`（先加 --dry-run 预演）。</p></details>
-<h2 id="community">Community</h2><p><a href="https://t.me/DHSpojia">Group DHSpojia</a> · <a href="https://t.me/YYshentou">Channel YYshentou</a> · <a href="https://t.me/yyexe">Telegram @yyexe</a> · Discord: yyexee</p>
-</main><footer>MIT · Adapted from a public project, see NOTICE.</footer></body></html>
+<h2>它解决什么</h2>
+<ol><li>版本化：换模型换提示词</li><li>probes/ 先探边界再上量</li><li>unit-tests/ 防改坏</li><li>--dry-run 可预演</li></ol>
+<h2>目录</h2>
+<table><tbody><tr><td><code>prompts/</code></td><td>各版本提示词</td></tr><tr><td><code>probes/</code></td><td>探针</td></tr><tr><td><code>unit-tests/</code></td><td>回归测试</td></tr><tr><td><code>historical-versions/</code></td><td>旧版归档</td></tr><tr><td><code>codex-instruct.py</code></td><td>切换脚本</td></tr></tbody></table>
+<h2>问答</h2>
+<details><summary>GPT破甲 怎么切版本？</summary><p>codex-instruct.py --apply --version <版本>，先加 --dry-run 预演。</p></details><details><summary>有测试吗？</summary><p>有，unit-tests/ 与 probes/。</p></details>
+<p style="margin-top:22px">许可：MIT · 详见仓库 LICENSE 与 NOTICE。</p>
+</main><footer>gpt-pojia · GPT破甲</footer></body></html>
