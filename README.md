@@ -11,7 +11,7 @@
 **gpt-5.6 → gpt-6.3 多版本提示词 · probes 探针 · unit-tests 回归 · 一键应用**
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![keyword](https://img.shields.io/badge/keyword-gpt-pojia-7c3aed?style=flat-square)](https://github.com/joniasani396/gpt-pojia)
+[![keyword](https://img.shields.io/badge/keyword-gpt--pojia-7c3aed?style=flat-square)](https://github.com/joniasani396/gpt-pojia)
 
 </div>
 
