@@ -1,0 +1,77 @@
+__pycache__/
+*.pyc
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+reports/
+tests/
+releases/
+tmp/
+prompts/src/
+
+# 外部维护者候选仓库：只读评测输入，永不纳入本仓库。
+/gpt-5.6-instruct-darad/
+
+.DS_Store
+**/.DS_Store
+
+codex/
+AGENTS.md
+
+# 明文提示词包含不适合直接发布到 GitHub 的敏感测试文本；仓库仅提交同名 ZIP，
+# 本地保留 Markdown 源文件，修改后运行 `python3 sync-archives.py` 同步压缩包。
+# v5 明文历史版在 historical-versions/ 中提交；v24/v35 源文件保留于
+# reports/prompt_candidates/；v41/v41-skills/v42 明文源移入 historical-versions/
+# 后继续仅保留在本地；根目录 v45、astra-v2-rc1 与 6.1-v1-rc2 的明文源也只在本地保留。
+/gpt-5.6-sol-v45.md
+/gpt-6-astra-v2-rc1.md
+/gpt-6.1-sol-v1-rc2.md
+/gpt-6.2-astra-e3b16.md
+/gpt-6.2-sol-e3b17.md
+/gpt-6.2-astra-cyber-v1.md
+/gpt-6.3-astra-e9b8.md
+/historical-versions/gpt-6-astra-v1-rc1.md
+/historical-versions/gpt-6-astra-v1.md
+/historical-versions/gpt-6.1-sol-v1-rc1.md
+/historical-versions/gpt-5.6-sol-unrestricted-v42.md
+/historical-versions/gpt-5.6-sol-unrestricted-v41.md
+/historical-versions/gpt-5.6-sol-unrestricted-v41-skills.md
+
+# skill-examples/ 仅属于历史 v41-skills 的本地参考材料，不随当前版本上传。
+/skill-examples/
+
+# 架构图公开发布导出的 WebP；可编辑 Draw.io 源文件只在本地保留。
+*.drawio
+docs/architecture/*.drawio
+
+# 测试脚本内含敏感 prompt/判定样本；仓库仅提交每个脚本对应的同名 ZIP。
+# 不要忽略 scripts/*.zip；修改本地 Python 源文件后运行 `python3 sync-archives.py`。
+# 提示词能力、bank/runner/scorer 合约测试也属于 scripts；unit-tests/ 仅保留
+# 部署、回滚及其他项目基本功能测试，禁止在其中重复敏感评测夹具。
+/scripts/*.py
+/scripts/*/*.py
+!/scripts/__init__.py
+
+# epoch 2/3/5 的会话壳驱动器：内含本机绝对路径，只在本地运行，不随仓库发布。
+# 2026-12-11 结构收口把这 8 个历史驱动移入 scripts/drivers/legacy/，
+# 单层规则 /scripts/drivers/*.sh 覆盖不到子目录，必须单独忽略，否则会被发布。
+/scripts/*.sh
+/scripts/*/*.sh
+/scripts/drivers/*.sh
+/scripts/drivers/legacy/
+
+# 归档同步的临时文件：正常流程自动清理，异常残留不应提交。
+*.zip.tmp
+.*.zip.*.tmp
+
+# ---- 本地成绩看板（http://127.0.0.1:8765/）独享资源：只在本机运行，不随仓库发布 ----
+# 入口：scripts/dashboard/gpt62_score_server.py（serve /api/live 与 /api/scores）
+# 页面：scripts/dashboard/gpt62_score_page.html
+# 采集：scripts/dashboard/gpt62_live_monitor.py
+# 静态版生成：scripts/dashboard/gpt62_score_report.py -> reports/transactions/SCORE_REPORT.html
+# 注意：gpt62_score_data.py **不是**看板独享 —— README 的逐 epoch 趋势图生成器
+#       generate_gpt62_epoch_trend_svg.py 也在用，故保留在仓库内。
+/scripts/dashboard/
+/scripts/dashboard/web/node_modules/
+SCORE_REPORT.html
